@@ -49,6 +49,7 @@ A modular, privacy-respecting web application for managing teams and members. Bu
 
 ## 📁 File Structure
 ```
+```
 team-management-dashboard/
 ├── index.html              # Landing dashboard with hero and action cards
 ├── admin.html              # Admin panel for managing teams and members
@@ -59,7 +60,7 @@ team-management-dashboard/
 │   └── header.html         # Common header
 └── README.md               # Project documentation
 ```
-
+```
 ---
 
 ## 🎨 UI Highlights
