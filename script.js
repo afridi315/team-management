@@ -71,7 +71,17 @@ function editTeam(id) {
 function renderTeams() {
   const teams = getData("teams");
   const tbody = document.querySelector("#team-table tbody");
+  const emptyMsg = document.getElementById("team-empty");
   tbody.innerHTML = "";
+
+  if (!teams || teams.length === 0) {
+    emptyMsg.style.display = "block";
+    document.getElementById("team-table").style.display = "none";
+    return;
+  }
+
+  emptyMsg.style.display = "none";
+  document.getElementById("team-table").style.display = "table";
 
   teams.forEach((team) => {
     const row = document.createElement("tr");
@@ -107,7 +117,18 @@ function updateTeamSummary() {
   const teams = getData("teams");
   const members = getData("members");
   const tbody = document.querySelector("#summary-table tbody");
+  const emptyMsg = document.getElementById("summary-empty");
   tbody.innerHTML = "";
+
+  if (!teams || teams.length === 0) {
+    emptyMsg.style.display = "block";
+    document.getElementById("summary-table").style.display = "none";
+    return;
+  }
+
+  emptyMsg.style.display = "none";
+  document.getElementById("summary-table").style.display = "table";
+
 
   teams.forEach((team) => {
     const count = members.filter((m) => m.teamId === team.id).length;
@@ -169,25 +190,33 @@ function editMember(id) {
 // Render Members Table
 function renderMembers() {
   const members = getData("members");
-  const teams = getData("teams");
   const tbody = document.querySelector("#member-table tbody");
+  const emptyMsg = document.getElementById("member-empty");
   tbody.innerHTML = "";
 
-  members.forEach((member) => {
-    const team = teams.find((t) => t.id === member.teamId);
-    const teamName = team ? team.name : "—";
+  if (!members || members.length === 0) {
+    emptyMsg.style.display = "block";
+    document.getElementById("member-table").style.display = "none";
+    return;
+  }
 
+  emptyMsg.style.display = "none";
+  document.getElementById("member-table").style.display = "table";
+
+  members.forEach(member => {
+    const team = getData("teams").find(t => t.id === member.teamId);
+    const teamName = team ? team.name : "Unassigned";
     const row = document.createElement("tr");
     row.innerHTML = `
-        <td>${member.name}</td>
-        <td>${member.email}</td>
-        <td>${member.role}</td>
-        <td>${teamName}</td>
-        <td>
-          <button class="edit" onclick="editMember('${member.id}')">Edit</button>
-          <button class="delete" onclick="deleteMember('${member.id}')">Delete</button>
-        </td>
-      `;
+      <td>${member.name}</td>
+      <td>${member.email}</td>
+      <td>${member.role}</td>
+      <td>${teamName}</td>
+      <td>
+        <button class="edit" onclick="editMember('${member.id}')">Edit</button>
+        <button class="delete" onclick="deleteMember('${member.id}')">Delete</button>
+      </td>
+    `;
     tbody.appendChild(row);
   });
 }

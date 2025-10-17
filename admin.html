@@ -24,7 +24,8 @@
         </div>
         <button type="submit" class="primary-btn" style="margin: 20px 0px;">💾 Save Team</button>
       </form>
-      <div style="overflow-x: auto;">
+      <div id="team-table-container" style="overflow-x: auto;">
+        <p id="team-empty" class="empty-message" style="display: none;">No team available.</p>
         <table id="team-table">
           <thead>
             <tr><th>Name</th><th>Description</th><th>Actions</th></tr>
@@ -62,15 +63,16 @@
       <div class="member-tools">
         <input type="text" id="member-search" placeholder="🔍 Search by name or role..." />
       </div>
-      <div style="overflow-x: auto;">
-      <table id="member-table">
-        <thead>
-          <tr><th>Name</th><th>Email</th><th>Role</th><th>Team</th><th>Actions</th></tr>
-        </thead>
-        <tbody>
-          <!-- Rows dynamically inserted -->
-        </tbody>
-      </table>
+      <div id="member-table-container" style="overflow-x: auto;">
+        <p id="member-empty" class="empty-message" style="display: none;">No member available.</p>
+        <table id="member-table">
+          <thead>
+            <tr><th>Name</th><th>Email</th><th>Role</th><th>Team</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            <!-- Rows dynamically inserted -->
+          </tbody>
+        </table>
       </div>
     </section>
   
@@ -80,7 +82,8 @@
         <h2>Team Summary</h2>
         <button class="export-btn" onclick="exportToCSV()">📤 Export to CSV</button>
       </div>
-      <div style="overflow-x: auto;">
+      <div id="summary-table-container" style="overflow-x: auto;">
+        <p id="summary-empty" class="empty-message" style="display: none;">No summary available.</p>
         <table id="summary-table">
           <thead>
             <tr><th>Team Name</th><th>Members Count</th></tr>
